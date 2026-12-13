@@ -1,0 +1,135 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Atlas Royal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HotelApp.Web.styles.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Announcement Bar (#ffc5ee) -->
+    <div class="mews-announcement d-flex align-items-center justify-content-center px-3 py-1 text-center">
+        <span>
+            Réservation en ligne sans conflit — Bon officiel PDF &amp; QR Code générés instantanément
+            <a asp-controller="Reservation" asp-action="Rechercher" class="ms-2">Vérifier les disponibilités →</a>
+        </span>
+    </div>
+
+    <!-- Sticky White Top Navigation Bar -->
+    <header class="mews-navbar">
+        <nav class="navbar navbar-expand-lg py-3">
+            <div class="mews-container container-fluid d-flex align-items-center justify-content-between">
+                <a class="navbar-brand mews-wordmark d-flex align-items-center gap-2 m-0" asp-controller="Home" asp-action="Index">
+                    <span>ATLAS ROYAL</span>
+                </a>
+
+                <button class="navbar-toggler border border-dark" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto gap-1 mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link mews-nav-link @(currentController == "Home" ? "active" : "")"
+                               asp-controller="Home" asp-action="Index">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link mews-nav-link @(currentController == "Chambres" ? "active" : "")"
+                               asp-controller="Chambres" asp-action="Index">Chambres &amp; Tarifs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link mews-nav-link @(currentController == "Reservation" && currentAction == "Rechercher" ? "active" : "")"
+                               asp-controller="Reservation" asp-action="Rechercher">Disponibilités</a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated == true && User.IsInRole(RoleUtilisateur.Client))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link mews-nav-link @(currentController == "Reservation" && currentAction != "Rechercher" ? "active" : "")"
+                                   asp-controller="Reservation" asp-action="MesReservations">Mes réservations</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a class="mews-nav-link text-decoration-none @(currentController == "Account" ? "active" : "")"
+                               asp-controller="Account" asp-action="Profile">
+                                @User.Identity.Name
+                            </a>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn-mews-ghost btn-mews-ghost-sm">Déconnexion</button>
+                            </form>
+                            <a class="btn-mews-pink btn-mews-pink-sm" asp-controller="Reservation" asp-action="Rechercher">
+                                Réserver
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="btn-mews-ghost btn-mews-ghost-sm" asp-controller="Account" asp-action="Login">
+                                Connexion
+                            </a>
+                            <a class="btn-mews-pink btn-mews-pink-sm" asp-controller="Account" asp-action="Register">
+                                Créer un compte
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="flex-grow-1">
+        @if (TempData["SuccessMessage"] is string successMsg)
+        {
+            <div class="mews-container mt-4">
+                <div class="alert mews-alert mews-alert-success alert-dismissible fade show mb-0" role="alert">
+                    <strong>Info :</strong> @successMsg
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                </div>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] is string errorMsg)
+        {
+            <div class="mews-container mt-4">
+                <div class="alert mews-alert mews-alert-danger alert-dismissible fade show mb-0" role="alert">
+                    <strong>Attention :</strong> @errorMsg
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                </div>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="mews-footer py-5 mt-5">
+        <div class="mews-container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <div class="fw-bold text-uppercase mb-1" style="letter-spacing: 0.04em;">ATLAS ROYAL • MARRAKECH</div>
+                <div class="small" style="color: #cccccc;">
+                    Avenue Mohammed V, Marrakech • Réservation hôtelière en ligne sécurisée
+                </div>
+            </div>
+            <div class="small" style="color: #8c8c8c;">
+                &copy; @DateTime.Now.Year HotelApp.Web — ASP.NET Core MVC &amp; ADO.NET
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

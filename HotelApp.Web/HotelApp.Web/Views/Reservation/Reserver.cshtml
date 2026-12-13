@@ -1,0 +1,117 @@
+@model ConfirmerReservationViewModel
+@{
+    ViewData["Title"] = "Confirmer la réservation";
+}
+
+<div class="mews-container py-5">
+    <div class="mb-4">
+        <div class="mews-eyebrow mb-2">VALIDATION DU SÉJOUR</div>
+        <h1 class="mews-heading-lg mb-2">Finaliser votre réservation</h1>
+        <p class="mb-0" style="color: #333333;">Vérifiez les détails du séjour et choisissez votre option de confirmation (RG5).</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="mews-card p-4 p-md-5">
+                <form asp-action="Reserver" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="TypeChambreId" />
+                    <input type="hidden" asp-for="DateArrivee" />
+                    <input type="hidden" asp-for="DateDepart" />
+                    <input type="hidden" asp-for="NbPersonnes" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert mews-alert mews-alert-danger"></div>
+
+                    <div class="mews-eyebrow mb-3">OPTION DE PAIEMENT (RG5)</div>
+
+                    <div class="mews-card-white p-3 mb-4">
+                        <div class="form-check form-switch m-0">
+                            <input asp-for="PayerAcompte" class="form-check-input" id="chkAcompte" />
+                            <label class="form-check-label fw-semibold ms-2" for="chkAcompte" style="color: #000000;">
+                                Régler un acompte de 30 % maintenant (<span class="tabular-nums">@Model.MontantAcompte.ToString("N2") DH</span>)
+                            </label>
+                        </div>
+                        <div class="small mt-2" style="color: #333333;">
+                            Avec acompte : statut <strong>Confirmée</strong> immédiatement. Sans acompte : statut <strong>En attente</strong>.
+                        </div>
+                    </div>
+
+                    <div class="mb-4" id="blocModePaiement">
+                        <label asp-for="ModePaiementSelectionne" class="form-label"></label>
+                        <select asp-for="ModePaiementSelectionne" class="form-select">
+                            <option value="@ModePaiement.CarteBancaire">Carte Bancaire</option>
+                            <option value="@ModePaiement.EnLigne">Paiement en ligne</option>
+                            <option value="@ModePaiement.Virement">Virement bancaire</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 pt-2">
+                        <button type="submit" class="btn-mews-pink flex-grow-1">
+                            Confirmer la réservation
+                        </button>
+                        <a asp-action="Rechercher"
+                           asp-route-dateArrivee="@Model.DateArrivee.ToString("yyyy-MM-dd")"
+                           asp-route-dateDepart="@Model.DateDepart.ToString("yyyy-MM-dd")"
+                           asp-route-nbPersonnes="@Model.NbPersonnes"
+                           class="btn-mews-ghost">
+                            Retour
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            @if (Model.TypeChambre is not null)
+            {
+                <div class="mews-card overflow-hidden">
+                    <img src="@Model.TypeChambre.ImagePrincipale" class="mews-room-img" alt="@Model.TypeChambre.Libelle" />
+                    <div class="p-4">
+                        <h2 class="mews-heading-sm mb-2">@Model.TypeChambre.Libelle</h2>
+                        <p class="small mb-4" style="color: #333333;">@Model.TypeChambre.Description</p>
+
+                        <div class="d-flex justify-content-between py-2" style="border-top: 1px solid #e5e5e5;">
+                            <span>Arrivée</span>
+                            <strong class="tabular-nums">@Model.DateArrivee.ToString("dd/MM/yyyy")</strong>
+                        </div>
+                        <div class="d-flex justify-content-between py-2" style="border-top: 1px solid #e5e5e5;">
+                            <span>Départ</span>
+                            <strong class="tabular-nums">@Model.DateDepart.ToString("dd/MM/yyyy")</strong>
+                        </div>
+                        <div class="d-flex justify-content-between py-2" style="border-top: 1px solid #e5e5e5;">
+                            <span>Durée</span>
+                            <strong class="tabular-nums">@Model.NbNuits nuit(s)</strong>
+                        </div>
+                        <div class="d-flex justify-content-between py-2" style="border-top: 1px solid #e5e5e5;">
+                            <span>Voyageurs</span>
+                            <strong class="tabular-nums">@Model.NbPersonnes personne(s)</strong>
+                        </div>
+                        <div class="d-flex justify-content-between py-2 mb-3" style="border-top: 1px solid #e5e5e5;">
+                            <span>Tarif par nuit</span>
+                            <strong class="tabular-nums">@Model.TypeChambre.TarifNuit.ToString("N2") DH</strong>
+                        </div>
+
+                        <div class="mews-dark-panel p-3 d-flex justify-content-between align-items-center">
+                            <span class="fw-semibold">Montant total (RG4)</span>
+                            <span class="fs-4 fw-bold tabular-nums">@Model.MontantTotal.ToString("N2") DH</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const chk = document.getElementById('chkAcompte');
+            const bloc = document.getElementById('blocModePaiement');
+            function sync() {
+                bloc.style.display = chk.checked ? 'block' : 'none';
+            }
+            chk.addEventListener('change', sync);
+            sync();
+        })();
+    </script>
+}

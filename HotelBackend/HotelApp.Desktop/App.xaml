@@ -1,0 +1,203 @@
+<Application x:Class="HotelApp.Desktop.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    StartupUri="LoginWindow.xaml">
+    <Application.Resources>
+        <!-- Palette Mews identique au site web HotelApp.Web -->
+        <SolidColorBrush x:Key="CanvasWhiteBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="WarmCreamBrush" Color="#FFFCF6"/>
+        <SolidColorBrush x:Key="InkBlackBrush" Color="#000000"/>
+        <SolidColorBrush x:Key="CharcoalBrush" Color="#333333"/>
+        <SolidColorBrush x:Key="DeepPanelBrush" Color="#161616"/>
+        <SolidColorBrush x:Key="FogGrayBrush" Color="#8C8C8C"/>
+        <SolidColorBrush x:Key="MistGrayBrush" Color="#CCCCCC"/>
+        <SolidColorBrush x:Key="LilacMistBrush" Color="#C4C9DD"/>
+        <SolidColorBrush x:Key="BubblegumBrush" Color="#FF83DA"/>
+        <SolidColorBrush x:Key="BubblegumHoverBrush" Color="#F067C7"/>
+        <SolidColorBrush x:Key="CottonPinkBrush" Color="#FFC5EE"/>
+        <SolidColorBrush x:Key="BlushMistBrush" Color="#F7E1F7"/>
+        <SolidColorBrush x:Key="IceBlueBrush" Color="#D2F4FF"/>
+        <SolidColorBrush x:Key="VoltageLimeBrush" Color="#E8FF5B"/>
+        <SolidColorBrush x:Key="DangerTextBrush" Color="#B42318"/>
+        <SolidColorBrush x:Key="DangerBgBrush" Color="#FEF3F2"/>
+
+        <Style TargetType="Window">
+            <Setter Property="Background" Value="{StaticResource CanvasWhiteBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource CharcoalBrush}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <!-- Bouton principal rose Mews (pill) -->
+        <Style x:Key="MewsPinkButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BubblegumBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource CanvasWhiteBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BubblegumBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="18,9"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="18"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource BubblegumHoverBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BubblegumHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Bouton secondaire contour noir Mews -->
+        <Style x:Key="MewsGhostButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource CanvasWhiteBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource InkBlackBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource InkBlackBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource WarmCreamBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Bouton accent lime Mews (Check-in / Confirmer) -->
+        <Style x:Key="MewsLimeButton" TargetType="Button" BasedOn="{StaticResource MewsGhostButton}">
+            <Setter Property="Background" Value="{StaticResource VoltageLimeBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource InkBlackBrush}"/>
+        </Style>
+
+        <!-- Bouton danger Mews -->
+        <Style x:Key="MewsDangerButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource CanvasWhiteBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource DangerTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource InkBlackBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource DangerBgBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Champs de saisie Mews (radius 8px, bordure #CCCCCC -> #000000 au focus) -->
+        <Style x:Key="MewsTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource CanvasWhiteBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource InkBlackBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource MistGrayBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource InkBlackBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MewsPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Background" Value="{StaticResource CanvasWhiteBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource InkBlackBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource MistGrayBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource InkBlackBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MewsComboBox" TargetType="ComboBox">
+            <Setter Property="Background" Value="{StaticResource CanvasWhiteBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource InkBlackBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource MistGrayBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style x:Key="MewsLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource InkBlackBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+    </Application.Resources>
+</Application>

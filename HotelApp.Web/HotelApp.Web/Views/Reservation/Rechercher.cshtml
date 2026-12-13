@@ -1,0 +1,122 @@
+@model RechercheDisponibiliteViewModel
+@{
+    ViewData["Title"] = "Recherche de disponibilité";
+}
+
+<div class="mews-container py-5">
+    <div class="mb-4">
+        <div class="mews-eyebrow mb-2">MOTEUR DE DISPONIBILITÉ</div>
+        <h1 class="mews-heading-lg mb-2">Recherche de disponibilité</h1>
+        <p class="mb-0" style="color: #333333;">Sélectionnez vos dates de séjour et le nombre de voyageurs pour afficher les chambres libres.</p>
+    </div>
+
+    <div class="mews-card p-4 mb-5">
+        <form asp-action="Rechercher" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label asp-for="DateArrivee" class="form-label"></label>
+                    <input asp-for="DateArrivee" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control tabular-nums" />
+                    <span asp-validation-for="DateArrivee" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="DateDepart" class="form-label"></label>
+                    <input asp-for="DateDepart" type="date" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" class="form-control tabular-nums" />
+                    <span asp-validation-for="DateDepart" class="text-danger small"></span>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="NbPersonnes" class="form-label"></label>
+                    <input asp-for="NbPersonnes" type="number" min="1" max="10" class="form-control tabular-nums" />
+                    <span asp-validation-for="NbPersonnes" class="text-danger small"></span>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="TypeChambreId" class="form-label"></label>
+                    <select asp-for="TypeChambreId" class="form-select">
+                        <option value="">Tous les types</option>
+                        @foreach (var tc in Model.TousLesTypes)
+                        {
+                            <option value="@tc.Id">@tc.Libelle</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn-mews-pink w-100">Rechercher</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.MessageErreur))
+    {
+        <div class="alert mews-alert mews-alert-danger">@Model.MessageErreur</div>
+    }
+    else if (Model.RechercheEffectuee)
+    {
+        if (Model.Resultats.Count == 0)
+        {
+            <div class="mews-card p-4">
+                Aucune chambre disponible ne correspond à vos critères pour la période du
+                <strong>@Model.DateArrivee.ToString("dd/MM/yyyy")</strong> au
+                <strong>@Model.DateDepart.ToString("dd/MM/yyyy")</strong>.
+            </div>
+        }
+        else
+        {
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mews-heading mb-0">
+                    @Model.Resultats.Count catégorie(s) disponible(s)
+                </h2>
+                <span class="mews-pill mews-pill-ice tabular-nums">
+                    @Model.DateArrivee.ToString("dd/MM/yyyy") → @Model.DateDepart.ToString("dd/MM/yyyy")
+                </span>
+            </div>
+
+            <div class="row g-4">
+                @foreach (var item in Model.Resultats)
+                {
+                    <div class="col-md-6 d-flex">
+                        <div class="mews-card w-100 overflow-hidden d-flex flex-column">
+                            <div class="row g-0 flex-grow-1">
+                                <div class="col-sm-5">
+                                    <img src="@item.TypeChambre.ImagePrincipale" class="w-100 h-100"
+                                         style="object-fit: cover; min-height: 230px; border-right: 1px solid #c4c9dd;" alt="@item.TypeChambre.Libelle" />
+                                </div>
+                                <div class="col-sm-7">
+                                    <div class="p-4 d-flex flex-column h-100">
+                                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                            <h3 class="mews-heading-sm mb-0">@item.TypeChambre.Libelle</h3>
+                                            <span class="mews-pill mews-pill-lime">@item.NbChambresLibres libre(s)</span>
+                                        </div>
+                                        <p class="small mb-2 tabular-nums" style="color: #8c8c8c;">
+                                            Capacité : @item.TypeChambre.Capacite pers. • @item.TypeChambre.TarifNuit.ToString("N2") DH / nuit
+                                        </p>
+                                        <p class="small flex-grow-1 mb-4" style="color: #333333;">@item.TypeChambre.Description</p>
+                                        <div class="pt-3 d-flex justify-content-between align-items-center" style="border-top: 1px solid #e5e5e5;">
+                                            <div class="tabular-nums">
+                                                <div class="small" style="color: #8c8c8c;">Total (@item.NbNuits nuit(s))</div>
+                                                <div class="fs-5 fw-bold" style="color: #000000;">@item.MontantTotal.ToString("N2") DH</div>
+                                            </div>
+                                            <a asp-action="Reserver"
+                                               asp-route-typeChambreId="@item.TypeChambre.Id"
+                                               asp-route-dateArrivee="@Model.DateArrivee.ToString("yyyy-MM-dd")"
+                                               asp-route-dateDepart="@Model.DateDepart.ToString("yyyy-MM-dd")"
+                                               asp-route-nbPersonnes="@Model.NbPersonnes"
+                                               class="btn-mews-pink btn-mews-pink-sm">
+                                                Réserver
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

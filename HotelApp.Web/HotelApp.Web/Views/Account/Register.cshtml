@@ -1,0 +1,78 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Créer un compte";
+}
+
+<div class="mews-container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-6">
+            <div class="mews-card p-4 p-md-5">
+                <div class="mews-eyebrow mb-2">NOUVEAU COMPTE</div>
+                <h1 class="mews-heading mb-2">Créer un compte client</h1>
+                <p class="mb-4" style="color: #333333;">Inscrivez-vous pour réserver en ligne et gérer vos séjours.</p>
+
+                <form asp-action="Register" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <div asp-validation-summary="ModelOnly" class="alert mews-alert mews-alert-danger py-2"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Prenom" class="form-label"></label>
+                            <input asp-for="Prenom" class="form-control" />
+                            <span asp-validation-for="Prenom" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Nom" class="form-label"></label>
+                            <input asp-for="Nom" class="form-control" />
+                            <span asp-validation-for="Nom" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Telephone" class="form-label"></label>
+                            <input asp-for="Telephone" class="form-control" placeholder="+212 6 ..." />
+                            <span asp-validation-for="Telephone" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CinPasseport" class="form-label"></label>
+                            <input asp-for="CinPasseport" class="form-control" />
+                            <span asp-validation-for="CinPasseport" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Adresse" class="form-label"></label>
+                            <input asp-for="Adresse" class="form-control" />
+                            <span asp-validation-for="Adresse" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" class="form-control" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label"></label>
+                            <input asp-for="ConfirmPassword" class="form-control" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-mews-pink w-100 mt-4">Créer mon compte</button>
+                </form>
+
+                <div class="text-center mt-4 small">
+                    Déjà inscrit ?
+                    <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl" class="mews-arrow-link ms-1">
+                        Se connecter →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

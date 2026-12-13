@@ -1,0 +1,47 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="mews-container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="mews-card p-4 p-md-5">
+                <div class="mews-eyebrow mb-2">ESPACE CLIENT</div>
+                <h1 class="mews-heading mb-2">Connexion</h1>
+                <p class="mb-4" style="color: #333333;">Accédez à vos réservations et téléchargez vos bons PDF.</p>
+
+                <form asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <div asp-validation-summary="ModelOnly" class="alert mews-alert mews-alert-danger py-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" placeholder="exemple@email.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn-mews-pink w-100">Se connecter</button>
+                </form>
+
+                <div class="text-center mt-4 small">
+                    Pas encore de compte ?
+                    <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl" class="mews-arrow-link ms-1">
+                        Créer un compte →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

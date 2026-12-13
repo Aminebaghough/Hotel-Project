@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "UGUcrmQRVQU=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\DELL PREC2\\Desktop\\HotelApp.Web\\HotelBackend\\HotelApp.Core\\HotelApp.Core.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\DELL PREC2\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\DELL PREC2\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\DELL PREC2\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512"
+  ],
+  "logs": []
+}

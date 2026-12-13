@@ -1,0 +1,157 @@
+@model MesReservationsViewModel
+@{
+    ViewData["Title"] = "Mes réservations";
+
+    string PillClass(string statut) => statut switch
+    {
+        StatutReservation.Confirmee => "mews-pill-lime",
+        StatutReservation.EnAttente => "mews-pill-blush",
+        StatutReservation.Annulee => "mews-pill-muted",
+        StatutReservation.CheckIn or "Arrivee" => "mews-pill-ice",
+        StatutReservation.CheckOut or "Terminee" => "mews-pill-dark",
+        _ => "mews-pill-muted"
+    };
+
+    string StatutLibelle(string statut) => statut switch
+    {
+        StatutReservation.EnAttente => "En attente",
+        StatutReservation.Confirmee => "Confirmée",
+        StatutReservation.Annulee => "Annulée",
+        StatutReservation.CheckIn or "Arrivee" => "Check-in",
+        StatutReservation.CheckOut or "Terminee" => "Check-out",
+        _ => statut
+    };
+}
+
+<div class="mews-container py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+        <div>
+            <div class="mews-eyebrow mb-2">ESPACE CLIENT</div>
+            <h1 class="mews-heading-lg mb-2">Mes Réservations</h1>
+            <p class="mb-0" style="color: #333333;">Consultez votre historique, téléchargez vos bons PDF et gérez vos annulations.</p>
+        </div>
+        <a asp-action="Rechercher" class="btn-mews-pink">Nouvelle réservation</a>
+    </div>
+
+    <div class="mews-card p-4 mb-4">
+        <form method="get" asp-action="MesReservations" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label">Recherche (N°, chambre, code QR)</label>
+                <input type="text" name="recherche" value="@Model.Recherche" class="form-control"
+                       placeholder="Ex: Suite, 101, HTL-..." />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Statut</label>
+                <select name="statut" class="form-select">
+                    <option value="">Tous les statuts</option>
+                    <option value="@StatutReservation.EnAttente" selected="@(Model.StatutFiltre == StatutReservation.EnAttente)">En attente</option>
+                    <option value="@StatutReservation.Confirmee" selected="@(Model.StatutFiltre == StatutReservation.Confirmee)">Confirmée</option>
+                    <option value="@StatutReservation.CheckIn" selected="@(Model.StatutFiltre == StatutReservation.CheckIn)">En séjour</option>
+                    <option value="@StatutReservation.CheckOut" selected="@(Model.StatutFiltre == StatutReservation.CheckOut)">Terminée</option>
+                    <option value="@StatutReservation.Annulee" selected="@(Model.StatutFiltre == StatutReservation.Annulee)">Annulée</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn-mews-pink flex-grow-1">Filtrer</button>
+                <a asp-action="MesReservations" class="btn-mews-ghost">Effacer</a>
+            </div>
+        </form>
+    </div>
+
+    @if (Model.PageResult.Items.Count == 0)
+    {
+        <div class="mews-card p-5 text-center">
+            <h2 class="mews-heading-sm mb-2">Aucune réservation trouvée</h2>
+            <p class="mb-4" style="color: #333333;">Vous n'avez pas encore de réservation correspondant à ces critères.</p>
+            <a asp-action="Rechercher" class="btn-mews-pink">Rechercher une chambre</a>
+        </div>
+    }
+    else
+    {
+        <div class="mews-card-white overflow-hidden">
+            <div class="table-responsive">
+                <table class="table mews-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Réf.</th>
+                            <th>Type &amp; Chambre</th>
+                            <th>Séjour</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var res in Model.PageResult.Items)
+                        {
+                            <tr>
+                                <td class="tabular-nums">
+                                    <div class="fw-bold" style="color: #000000;">#@res.Id</div>
+                                    <div class="small" style="color: #8c8c8c;">@res.CodeQR</div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold" style="color: #000000;">@res.TypeChambre?.Libelle</div>
+                                    <div class="small" style="color: #8c8c8c;">Chambre N° @res.Chambre?.Numero (Étage @res.Chambre?.Etage)</div>
+                                </td>
+                                <td class="tabular-nums">
+                                    <div>@res.DateArrivee.ToString("dd/MM/yyyy") → @res.DateDepart.ToString("dd/MM/yyyy")</div>
+                                    <div class="small" style="color: #8c8c8c;">@res.NombreNuits nuit(s) • @res.NbPersonnes pers.</div>
+                                </td>
+                                <td class="tabular-nums">
+                                    <div class="fw-bold" style="color: #000000;">@res.MontantTotal.ToString("N2") DH</div>
+                                    @if (res.MontantPaye > 0)
+                                    {
+                                        <div class="small" style="color: #333333;">Payé : @res.MontantPaye.ToString("N2") DH</div>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="mews-pill @PillClass(res.Statut)">@StatutLibelle(res.Statut)</span>
+                                </td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex gap-2">
+                                        <a asp-action="Details" asp-route-id="@res.Id" class="btn-mews-ghost btn-mews-ghost-sm">Détails</a>
+                                        <a asp-action="TelechargerPdf" asp-route-id="@res.Id" class="btn-mews-ghost btn-mews-ghost-sm">PDF</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @if (Model.PageResult.TotalPages > 1)
+            {
+                <div class="p-3 d-flex justify-content-between align-items-center" style="border-top: 1px solid #cccccc; background-color: #fffcf6;">
+                    <div class="small tabular-nums" style="color: #333333;">
+                        Page @Model.PageResult.Page sur @Model.PageResult.TotalPages (@Model.PageResult.TotalCount réservation(s))
+                    </div>
+                    <nav aria-label="Pagination réservations">
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item @(Model.PageResult.HasPrevious ? "" : "disabled")">
+                                <a class="page-link" asp-action="MesReservations"
+                                   asp-route-page="@(Model.PageResult.Page - 1)"
+                                   asp-route-statut="@Model.StatutFiltre"
+                                   asp-route-recherche="@Model.Recherche">Précédent</a>
+                            </li>
+                            @for (int p = 1; p <= Model.PageResult.TotalPages; p++)
+                            {
+                                <li class="page-item @(p == Model.PageResult.Page ? "active" : "")">
+                                    <a class="page-link" asp-action="MesReservations"
+                                       asp-route-page="@p"
+                                       asp-route-statut="@Model.StatutFiltre"
+                                       asp-route-recherche="@Model.Recherche">@p</a>
+                                </li>
+                            }
+                            <li class="page-item @(Model.PageResult.HasNext ? "" : "disabled")">
+                                <a class="page-link" asp-action="MesReservations"
+                                   asp-route-page="@(Model.PageResult.Page + 1)"
+                                   asp-route-statut="@Model.StatutFiltre"
+                                   asp-route-recherche="@Model.Recherche">Suivant</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,156 @@
+@model Reservation
+@{
+    ViewData["Title"] = $"Réservation #{Model.Id}";
+
+    string StatutLibelle(string statut) => statut switch
+    {
+        StatutReservation.EnAttente => "En attente",
+        StatutReservation.Confirmee => "Confirmée",
+        StatutReservation.Annulee => "Annulée",
+        StatutReservation.CheckIn or "Arrivee" => "En séjour (Check-in)",
+        StatutReservation.CheckOut or "Terminee" => "Terminée (Check-out)",
+        _ => statut
+    };
+
+    string PillClass(string statut) => statut switch
+    {
+        StatutReservation.Confirmee => "mews-pill-lime",
+        StatutReservation.EnAttente => "mews-pill-blush",
+        StatutReservation.Annulee => "mews-pill-muted",
+        StatutReservation.CheckIn or "Arrivee" => "mews-pill-ice",
+        StatutReservation.CheckOut or "Terminee" => "mews-pill-dark",
+        _ => "mews-pill-muted"
+    };
+}
+
+<div class="mews-container py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+        <div>
+            <nav aria-label="breadcrumb" class="mb-2">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a asp-action="MesReservations" class="text-dark">Mes réservations</a></li>
+                    <li class="breadcrumb-item active">Détail #@Model.Id</li>
+                </ol>
+            </nav>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <h1 class="mews-heading-lg mb-0 tabular-nums">Réservation #@Model.Id</h1>
+                <span class="mews-pill @PillClass(Model.Statut)">@StatutLibelle(Model.Statut)</span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="TelechargerPdf" asp-route-id="@Model.Id" class="btn-mews-pink">
+                Télécharger le bon PDF
+            </a>
+            @if (Model.EstAnnulable(DateTime.Now))
+            {
+                <form asp-action="Annuler" asp-route-id="@Model.Id" method="post"
+                      onsubmit="return confirm('Confirmez-vous l\'annulation de cette réservation ?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-mews-danger">Annuler la réservation</button>
+                </form>
+            }
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="mews-card p-4 mb-4">
+                <div class="mews-eyebrow mb-3">DÉTAILS DU SÉJOUR</div>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="small" style="color: #8c8c8c;">Type de chambre</div>
+                        <div class="fw-bold fs-5" style="color: #000000;">@Model.TypeChambre?.Libelle</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="small" style="color: #8c8c8c;">Chambre attribuée</div>
+                        <div class="fw-bold fs-5 tabular-nums" style="color: #000000;">N° @Model.Chambre?.Numero (Étage @Model.Chambre?.Etage)</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="small" style="color: #8c8c8c;">Date d'arrivée</div>
+                        <div class="fw-semibold tabular-nums" style="color: #000000;">@Model.DateArrivee.ToString("dd/MM/yyyy")</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="small" style="color: #8c8c8c;">Date de départ</div>
+                        <div class="fw-semibold tabular-nums" style="color: #000000;">@Model.DateDepart.ToString("dd/MM/yyyy")</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="small" style="color: #8c8c8c;">Durée / Voyageurs</div>
+                        <div class="fw-semibold tabular-nums" style="color: #000000;">@Model.NombreNuits nuit(s) • @Model.NbPersonnes pers.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mews-card p-4">
+                <div class="mews-eyebrow mb-3">SITUATION FINANCIÈRE &amp; PAIEMENTS</div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="mews-card-white p-3">
+                            <div class="small" style="color: #8c8c8c;">Montant total</div>
+                            <div class="fs-4 fw-bold tabular-nums" style="color: #000000;">@Model.MontantTotal.ToString("N2") DH</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mews-card-white p-3">
+                            <div class="small" style="color: #8c8c8c;">Déjà payé</div>
+                            <div class="fs-4 fw-bold tabular-nums" style="color: #000000;">@Model.MontantPaye.ToString("N2") DH</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mews-dark-panel p-3">
+                            <div class="small" style="color: #cccccc;">Solde restant</div>
+                            <div class="fs-4 fw-bold tabular-nums">@Model.SoldeRestant.ToString("N2") DH</div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.Paiements.Count > 0)
+                {
+                    <div class="mews-eyebrow mb-2">HISTORIQUE DES PAIEMENTS</div>
+                    <table class="table mews-table table-sm mb-0">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Mode</th>
+                                <th>Référence</th>
+                                <th class="text-end">Montant</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in Model.Paiements)
+                            {
+                                <tr class="tabular-nums">
+                                    <td>@p.DatePaiement.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@p.Mode</td>
+                                    <td>@(p.Reference ?? "-")</td>
+                                    <td class="text-end fw-semibold">@p.Montant.ToString("N2") DH</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p class="small mb-0" style="color: #333333;">Aucun paiement enregistré pour le moment. Le règlement pourra être effectué à la réception.</p>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="mews-card p-4 text-center">
+                <div class="mews-eyebrow justify-content-center mb-3">QR CODE OFFICIEL</div>
+                <div class="mews-card-white p-3 d-inline-block mb-3">
+                    <img src="@Url.Action("QrCode", new { id = Model.Id })" alt="QR Code @Model.CodeQR"
+                         class="img-fluid" style="max-width: 190px;" />
+                </div>
+                <div class="fw-bold small tabular-nums mb-2" style="color: #000000;">@Model.CodeQR</div>
+                <p class="small mb-4" style="color: #333333;">
+                    Présentez ce QR Code ou le bon PDF téléchargé lors de votre check-in à la réception.
+                </p>
+                <a asp-action="TelechargerPdf" asp-route-id="@Model.Id" class="btn-mews-ghost w-100">
+                    Télécharger le PDF →
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

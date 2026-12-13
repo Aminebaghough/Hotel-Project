@@ -1,0 +1,40 @@
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.csproj.AssemblyReference.cache
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.AssemblyInfoInputs.cache
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.AssemblyInfo.cs
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.csproj.CoreCompileInputs.cache
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\bin\Debug\net8.0\questpdf_fonts_lato.br
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Services.deps.json
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Services.dll
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Services.pdb
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Core.dll
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Data.dll
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Core.pdb
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Data.pdb
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.14BD53D8.Up2Date
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.dll
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\obj\Debug\net8.0\refint\HotelApp.Services.dll
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.pdb
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Services\obj\Debug\net8.0\ref\HotelApp.Services.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\bin\Debug\net8.0\questpdf_fonts_lato.br
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Services.deps.json
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Services.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Services.pdb
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Core.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Data.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Core.pdb
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\bin\Debug\net8.0\HotelApp.Data.pdb
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.csproj.AssemblyReference.cache
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.AssemblyInfoInputs.cache
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.AssemblyInfo.cs
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.csproj.CoreCompileInputs.cache
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.14BD53D8.Up2Date
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\obj\Debug\net8.0\refint\HotelApp.Services.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\obj\Debug\net8.0\HotelApp.Services.pdb
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Services\obj\Debug\net8.0\ref\HotelApp.Services.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\.verify_bin\questpdf_fonts_lato.br
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\.verify_bin\HotelApp.Services.deps.json
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\.verify_bin\HotelApp.Services.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\.verify_bin\HotelApp.Services.pdb

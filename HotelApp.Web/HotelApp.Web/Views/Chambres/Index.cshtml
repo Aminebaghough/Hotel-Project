@@ -1,0 +1,88 @@
+@model ChambresIndexViewModel
+@{
+    ViewData["Title"] = "Chambres & Tarifs";
+}
+
+<div class="mews-container py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+        <div>
+            <div class="mews-eyebrow mb-2">CATALOGUE DES CHAMBRES</div>
+            <h1 class="mews-heading-lg mb-2">Chambres &amp; Tarifs</h1>
+            <p class="mb-0" style="color: #333333;">Consultez nos catégories d'hébergement, leurs capacités et tarifs par nuit.</p>
+        </div>
+        <a asp-controller="Reservation" asp-action="Rechercher" class="btn-mews-pink">
+            Rechercher par dates
+        </a>
+    </div>
+
+    <div class="mews-card p-4 mb-5">
+        <form method="get" asp-action="Index" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Capacité minimale</label>
+                <select name="capaciteMin" class="form-select">
+                    <option value="">Toutes capacités</option>
+                    <option value="2" selected="@(Model.CapaciteMin == 2)">2 personnes et +</option>
+                    <option value="4" selected="@(Model.CapaciteMin == 4)">4 personnes</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Tarif max par nuit (DH)</label>
+                <input type="number" name="tarifMax" value="@Model.TarifMax" step="50" min="0"
+                       class="form-control tabular-nums" placeholder="Ex: 1500" />
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn-mews-pink flex-grow-1">Filtrer</button>
+                <a asp-action="Index" class="btn-mews-ghost">Réinitialiser</a>
+            </div>
+        </form>
+    </div>
+
+    @if (Model.TypesChambres.Count == 0)
+    {
+        <div class="mews-card p-4">Aucun type de chambre ne correspond à vos critères.</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var tc in Model.TypesChambres)
+            {
+                <div class="col-md-6 d-flex">
+                    <div class="mews-card w-100 overflow-hidden d-flex flex-column">
+                        <div class="row g-0 flex-grow-1">
+                            <div class="col-sm-5">
+                                <img src="@tc.ImagePrincipale" class="w-100 h-100"
+                                     style="object-fit: cover; min-height: 240px; border-right: 1px solid #c4c9dd;" alt="@tc.Libelle" />
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="p-4 d-flex flex-column h-100">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                        <h2 class="mews-heading-sm mb-0">@tc.Libelle</h2>
+                                        <span class="mews-pill mews-pill-blush">@tc.Capacite pers.</span>
+                                    </div>
+                                    <p class="flex-grow-1 mb-4" style="font-size: 14px; color: #333333;">@tc.Description</p>
+                                    <div class="pt-3 d-flex justify-content-between align-items-center" style="border-top: 1px solid #e5e5e5;">
+                                        <div class="tabular-nums">
+                                            <span class="fs-5 fw-bold" style="color: #000000;">@tc.TarifNuit.ToString("N2") DH</span>
+                                            <span class="small" style="color: #8c8c8c;">/ nuit</span>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <a asp-action="Details" asp-route-id="@tc.Id" class="btn-mews-ghost btn-mews-ghost-sm">Détails</a>
+                                            <a asp-controller="Reservation" asp-action="Rechercher"
+                                               asp-route-typeChambreId="@tc.Id"
+                                               asp-route-dateArrivee="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")"
+                                               asp-route-dateDepart="@DateTime.Today.AddDays(3).ToString("yyyy-MM-dd")"
+                                               asp-route-nbPersonnes="@Math.Min(2, tc.Capacite)"
+                                               class="mews-arrow-link px-2">
+                                                Réserver →
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

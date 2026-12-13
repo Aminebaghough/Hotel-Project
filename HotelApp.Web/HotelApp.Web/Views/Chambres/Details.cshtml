@@ -1,0 +1,74 @@
+@model TypeChambre
+@{
+    ViewData["Title"] = Model.Libelle;
+}
+
+<div class="mews-container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-dark">Accueil</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Chambres" asp-action="Index" class="text-dark">Chambres</a></li>
+            <li class="breadcrumb-item active">@Model.Libelle</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="mews-card-white overflow-hidden mb-3">
+                <img src="@Model.ImagePrincipale" class="w-100" style="max-height: 410px; object-fit: cover;" alt="@Model.Libelle" />
+            </div>
+
+            @if (Model.Images.Count > 1)
+            {
+                <div class="row g-3">
+                    @foreach (var img in Model.Images)
+                    {
+                        <div class="col-6">
+                            <div class="mews-card-white overflow-hidden">
+                                <img src="@img.Chemin" class="w-100" style="height: 160px; object-fit: cover;" alt="@Model.Libelle" />
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-5">
+            <div class="mews-card p-4 p-md-5">
+                <span class="mews-pill mews-pill-lime mb-3">Capacité max : @Model.Capacite personne(s)</span>
+                <h1 class="mews-heading mb-2">@Model.Libelle</h1>
+                <p class="fs-3 fw-bold tabular-nums mb-3" style="color: #000000;">
+                    @Model.TarifNuit.ToString("N2") DH <span class="fs-6 fw-normal" style="color: #8c8c8c;">/ nuit</span>
+                </p>
+                <p class="mb-4" style="color: #333333;">@Model.Description</p>
+
+                <hr style="border-color: #cccccc;" />
+                <div class="mews-eyebrow mb-3 mt-3">VÉRIFIER LA DISPONIBILITÉ</div>
+                <form asp-controller="Reservation" asp-action="Rechercher" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="TypeChambreId" value="@Model.Id" />
+                    <div class="mb-3">
+                        <label class="form-label">Date d'arrivée</label>
+                        <input type="date" name="DateArrivee" value="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control tabular-nums" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date de départ</label>
+                        <input type="date" name="DateDepart" value="@DateTime.Today.AddDays(3).ToString("yyyy-MM-dd")"
+                               min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" class="form-control tabular-nums" required />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Nombre de personnes</label>
+                        <select name="NbPersonnes" class="form-select">
+                            @for (int i = 1; i <= Model.Capacite; i++)
+                            {
+                                <option value="@i">@i @(i == 1 ? "personne" : "personnes")</option>
+                            }
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-mews-pink w-100">Vérifier &amp; Réserver</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

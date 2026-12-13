@@ -1,0 +1,208 @@
+@model HomeIndexViewModel
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<!-- Hero Split (Dark Panel + Ice Blue Product Frame) -->
+<section class="py-5">
+    <div class="mews-container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6 d-flex">
+                <div class="mews-dark-panel p-4 p-md-5 d-flex flex-column justify-content-between w-100">
+                    <div>
+                        <div class="mews-eyebrow mb-4" style="color: #ffc5ee;">
+                            <span>★</span>
+                            <span>HOSPITALITY MANAGEMENT SYSTEM • MARRAKECH</span>
+                        </div>
+                        <h1 class="mews-display mb-4" style="color: #ffffff;">
+                            L'hôtellerie pensée avec clarté.
+                        </h1>
+                        <p class="mb-4" style="font-size: 18px; color: #cccccc; max-width: 48ch;">
+                            Consultez nos chambres disponibles en temps réel, réservez sans risque de conflit
+                            et recevez instantanément votre bon officiel PDF doté d'un QR Code.
+                        </p>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
+                        <a asp-controller="Reservation" asp-action="Rechercher" class="btn-mews-pink">
+                            Rechercher un séjour
+                        </a>
+                        <a asp-controller="Chambres" asp-action="Index" class="btn-mews-ghost-inverse">
+                            Voir les chambres
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 d-flex">
+                <div class="mews-hero-plate p-4 p-md-5 d-flex flex-column justify-content-between w-100">
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="mews-pill">Disponibilité temps réel</span>
+                        <span class="mews-pill">Bon PDF + QR Code</span>
+                        <span class="mews-pill mews-pill-lime">Confirmation instantanée</span>
+                    </div>
+
+                    <div class="mews-product-frame p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-3" style="border-bottom: 1px solid #cccccc;">
+                            <div>
+                                <div class="mews-eyebrow">MOTEUR DE RÉSERVATION</div>
+                                <div class="mews-heading-sm mt-1">Vérifier une disponibilité</div>
+                            </div>
+                            <span class="mews-pill mews-pill-blush">RG1 • RG7 Actifs</span>
+                        </div>
+
+                        <form asp-controller="Reservation" asp-action="Rechercher" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Date d'arrivée</label>
+                                    <input type="date" name="DateArrivee" value="@Model.DateArrivee.ToString("yyyy-MM-dd")"
+                                           min="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control tabular-nums" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Date de départ</label>
+                                    <input type="date" name="DateDepart" value="@Model.DateDepart.ToString("yyyy-MM-dd")"
+                                           min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" class="form-control tabular-nums" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Voyageurs</label>
+                                    <select name="NbPersonnes" class="form-select">
+                                        @for (int i = 1; i <= 4; i++)
+                                        {
+                                            <option value="@i" selected="@(Model.NbPersonnes == i)">@i @(i == 1 ? "personne" : "personnes")</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-end">
+                                    <button type="submit" class="btn-mews-pink w-100">
+                                        Rechercher →
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4-Column Room Category Grid (Warm Cream #fffcf6 + Lilac Mist #c4c9dd border) -->
+<section class="mews-section" style="border-top: 1px solid #cccccc;">
+    <div class="mews-container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+            <div>
+                <div class="mews-eyebrow mb-2">HÉBERGEMENTS &amp; TARIFS</div>
+                <h2 class="mews-heading-lg mb-0">Des espaces pensés pour chaque séjour.</h2>
+            </div>
+            <a asp-controller="Chambres" asp-action="Index" class="btn-mews-ghost">
+                Tout le catalogue →
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var tc in Model.TypesChambres)
+            {
+                <div class="col-md-6 col-lg-3 d-flex">
+                    <div class="mews-card d-flex flex-column w-100 overflow-hidden">
+                        <img src="@tc.ImagePrincipale" class="mews-room-img" alt="@tc.Libelle" />
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="mews-pill mews-pill-blush">@tc.Capacite pers. max</span>
+                                <span class="fw-bold tabular-nums" style="color: #000000;">@tc.TarifNuit.ToString("N0") DH / nuit</span>
+                            </div>
+                            <h3 class="mews-heading-sm mt-2 mb-2">@tc.Libelle</h3>
+                            <p class="mb-4 flex-grow-1" style="font-size: 14px; color: #333333;">@tc.Description</p>
+                            <div class="pt-3" style="border-top: 1px solid #e5e5e5;">
+                                <a asp-controller="Chambres" asp-action="Details" asp-route-id="@tc.Id" class="mews-arrow-link">
+                                    Détails de la chambre →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Chromatic Supporting Tiles -->
+<section class="mews-section" style="border-top: 1px solid #cccccc;">
+    <div class="mews-container">
+        <div class="row g-4">
+            <div class="col-md-4 d-flex">
+                <div class="mews-card p-4 w-100">
+                    <span class="mews-pill mews-pill-ice mb-3">01 • FIABILITÉ</span>
+                    <h3 class="mews-heading-sm mb-2">Zéro double réservation</h3>
+                    <p class="mb-0" style="font-size: 15px;">
+                        Chaque réservation passe par un contrôle transactionnel SQL Server excluant les chevauchements (RG1) et les chambres en maintenance (RG7).
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex">
+                <div class="mews-card p-4 w-100">
+                    <span class="mews-pill mews-pill-blush mb-3">02 • DIGITALISATION</span>
+                    <h3 class="mews-heading-sm mb-2">Bon PDF &amp; QR Code</h3>
+                    <p class="mb-0" style="font-size: 15px;">
+                        Téléchargez votre bon officiel généré avec QuestPDF &amp; QRCoder et recevez la confirmation asynchrone par e-mail.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex">
+                <div class="mews-card p-4 w-100">
+                    <span class="mews-pill mews-pill-lime mb-3">03 • FLEXIBILITÉ</span>
+                    <h3 class="mews-heading-sm mb-2">Espace client complet</h3>
+                    <p class="mb-0" style="font-size: 15px;">
+                        Consultez l'historique paginé de vos réservations, suivez vos acomptes et annulez en un clic selon les règles de l'hôtel.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Accordion (Mews Hairline + #ffc5ee Pink Circle Toggle) -->
+<section class="mews-section" style="border-top: 1px solid #cccccc;">
+    <div class="mews-container" style="max-width: 820px;">
+        <div class="mews-eyebrow mb-2">QUESTIONS FRÉQUENTES</div>
+        <h2 class="mews-heading-lg mb-4">Tout savoir avant votre arrivée.</h2>
+
+        <div id="mewsFaq">
+            <div class="mews-faq-item">
+                <button class="mews-faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                    <span>Comment ma réservation est-elle confirmée immédiatement ?</span>
+                    <span class="mews-faq-icon">+</span>
+                </button>
+                <div id="faq1" class="collapse show" data-bs-parent="#mewsFaq">
+                    <p class="pb-4 mb-0" style="color: #333333;">
+                        Conformément à la règle de gestion RG5, le règlement d'un acompte de 30 % lors de la validation passe immédiatement votre séjour au statut <strong>Confirmée</strong>. Sans acompte, la réservation reste enregistrée en statut <strong>En attente</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mews-faq-item">
+                <button class="mews-faq-btn collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">
+                    <span>Où récupérer mon bon de réservation PDF avec QR Code ?</span>
+                    <span class="mews-faq-icon">+</span>
+                </button>
+                <div id="faq2" class="collapse" data-bs-parent="#mewsFaq">
+                    <p class="pb-4 mb-0" style="color: #333333;">
+                        Dès la validation, votre bon PDF est généré et envoyé par e-mail en pièce jointe. Vous pouvez aussi le télécharger à tout moment depuis <strong>Mes réservations</strong> ou la fiche détail du séjour.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mews-faq-item">
+                <button class="mews-faq-btn collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">
+                    <span>Puis-je annuler ma réservation en ligne ?</span>
+                    <span class="mews-faq-icon">+</span>
+                </button>
+                <div id="faq3" class="collapse" data-bs-parent="#mewsFaq">
+                    <p class="pb-4 mb-0" style="color: #333333;">
+                        Oui, toute réservation au statut <em>En attente</em> ou <em>Confirmée</em> peut être annulée directement depuis votre espace client tant que la date d'arrivée n'est pas atteinte.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

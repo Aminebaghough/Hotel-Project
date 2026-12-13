@@ -1,0 +1,27 @@
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\bin\Debug\net8.0\HotelApp.Core.deps.json
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\bin\Debug\net8.0\HotelApp.Core.dll
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\bin\Debug\net8.0\HotelApp.Core.pdb
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.AssemblyInfoInputs.cache
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.AssemblyInfo.cs
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.csproj.CoreCompileInputs.cache
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.dll
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\obj\Debug\net8.0\refint\HotelApp.Core.dll
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.pdb
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\obj\Debug\net8.0\ref\HotelApp.Core.dll
+C:\Users\hp\Desktop\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.FF054F9F.Up2Date
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\obj\Debug\net8.0\refint\HotelApp.Core.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.pdb
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\bin\Debug\net8.0\HotelApp.Core.deps.json
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\bin\Debug\net8.0\HotelApp.Core.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\bin\Debug\net8.0\HotelApp.Core.pdb
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.AssemblyInfoInputs.cache
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.AssemblyInfo.cs
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.Core.csproj.CoreCompileInputs.cache
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\obj\Debug\net8.0\ref\HotelApp.Core.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\HotelApp.Core\obj\Debug\net8.0\HotelApp.FF054F9F.Up2Date
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\.verify_bin\HotelApp.Core.deps.json
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\.verify_bin\HotelApp.Core.dll
+C:\Users\DELL PREC2\Desktop\HotelApp.Web\HotelBackend\.verify_bin\HotelApp.Core.pdb
